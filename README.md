@@ -8,6 +8,7 @@
 | | |
 |---|---|
 | 🎬 這位員工的故事 | AI 劇場 F35《第四十七版》 https://youtu.be/CnkGVJiAF7Q |
+| 📱 1 分鐘看它會做什麼 | Short https://youtu.be/iM4Jqy0N8fQ |
 | ▶️ AI 劇場播放清單 | https://www.youtube.com/playlist?list=PLHfrjDVEc8Ts |
 | 🗂 全部數位員工 | https://github.com/emilyduet/ai-theater-agents |
 
