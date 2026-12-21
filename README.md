@@ -81,6 +81,13 @@ tests/            python -m unittest -v
 docs/             README 截圖
 ```
 
+## 目前是概念性 Skill｜需要客製化？
+這個 repo 是**概念性的示範 Skill**，讓你看到「一位數位員工」可以長什麼樣子，不是可以直接上線的產品。
+
+如果你想把它做成你自己的版本（換成貴公司的手冊、接上你們的系統、加上你們的規則），歡迎來信討論客製化開發：
+
+📮 **iii.emily.duet@gmail.com**
+
 ---
 
 ## English
@@ -89,6 +96,7 @@ docs/             README 截圖
 - Demo: a local RAG Q&A web app (`python web.py --brain claude|codex`). It retrieves from `knowledge/*.md` (BM25), then your **Claude Code CLI** or **Codex CLI** writes a cited answer.
 - **You need your own subscription and must be logged in to the CLI you choose.** Each question uses your quota. No API keys are read or stored.
 - Hand-off-to-human rules are plain code in `employee.json`, not left to the model.
+- **Concept Skill only.** For custom development (your own handbook, systems and rules), email **iii.emily.duet@gmail.com**.
 - Limitations: sample handbook (not an official procedure), simple keyword retrieval, keyword-based hand-off, answers only (no actions), localhost only, no auth.
 
 MIT License © 2026 EmilyDuet
