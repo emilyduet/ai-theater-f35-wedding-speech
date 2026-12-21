@@ -42,7 +42,7 @@ function add(cls,html){const d=document.createElement("div");d.className="msg "+
 async function send(q){if(!q)return;add("me",esc(q));$("#q").value="";const t=add("ai",'<span class="typing">翻手冊中…</span>');
  const r=await (await fetch("/api/ask?q="+encodeURIComponent(q))).json();
  if(r.error){t.querySelector(".bub").innerHTML="⚠ "+esc(r.error);return}
- let h=esc(r.answer);if(r.handoff)h+=`<div class="hand">✋ 這件交給人：${esc(r.handoff)}</div>`;
+ let h=esc(r.answer).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");if(r.handoff)h+=`<div class="hand">✋ 這件交給人：${esc(r.handoff)}</div>`;
  if(r.sources.length)h+='<div class="src">'+r.sources.map(s=>`<span title="${esc(s.text)}">[${s.n}] ${esc(s.title)}</span>`).join("")+"</div>";
  t.querySelector(".bub").innerHTML=h}
 $("#f").onsubmit=e=>{e.preventDefault();send($("#q").value.trim())};

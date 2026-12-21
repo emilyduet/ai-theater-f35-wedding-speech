@@ -11,6 +11,13 @@
 | ▶️ AI 劇場播放清單 | https://www.youtube.com/playlist?list=PLHfrjDVEc8Ts |
 | 🗂 全部數位員工 | https://github.com/emilyduet/ai-theater-agents |
 
+## 實際畫面（示範）
+![問答網頁示範：需要人判斷的問題會交給人](docs/demo-screenshot.png)
+
+![問答網頁示範：依手冊回答並標出處](docs/demo-screenshot-2.png)
+
+> ⚠ **這只是 demo。** 畫面中的回答由 Claude Code CLI 實際產生，但依據的是我們寫的「範例手冊」，不是任何店家、機關或公司的正式規定。要正式使用，請換成你自己的手冊並自行驗證。
+
 ## 這是什麼
 **幫不會講話的人寫婚禮致詞；每一次說不行，都記下理由，下一版照改。**
 
@@ -71,6 +78,7 @@ knowledge/*.md    工作手冊（RAG 知識庫，用「## 標題」分段）
 employee/         RAG 檢索、大腦（Claude CLI / Codex CLI / mock）、問答流程
 web.py, web/      問答網頁
 tests/            python -m unittest -v
+docs/             README 截圖
 ```
 
 ---
