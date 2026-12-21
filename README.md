@@ -1,40 +1,86 @@
-# 婚禮致詞改稿助理｜AI 劇場 F35《第四十七版》
+# 婚禮致詞改稿助理｜數位員工 Skill（AI 劇場 F35）
 
-> 先有雞還是先有蛋？我們先拍了這部短片，再把片裡的 AI 寫成可以跑的程式。
-> Chicken or egg? We made the short film first — then built the AI in it.
+> **先有雞還是先有蛋？先有 demo，還是先有劇場？**
+> 我們先拍了 AI 劇場 F35《第四十七版》，再把片裡的 AI 員工，做成你自己的 AI 可以裝上的 Skill。
 
 📺 頻道 EmilyDuet：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ ｜ 🔔 訂閱：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ?sub_confirmation=1
 
 | | |
 |---|---|
-| 🎬 劇場正片 / Film | AI 劇場 F35《第四十七版》 https://youtu.be/CnkGVJiAF7Q |
-| 📱 介紹 Short / Demo Short | （公開後補上） |
-| 🗂 全系列 / All agents | https://github.com/emilyduet/ai-theater-agents |
-| ▶️ 劇場播放清單 / Playlist | https://www.youtube.com/playlist?list=PLHfrjDVEc8Ts |
+| 🎬 這位員工的故事 | AI 劇場 F35《第四十七版》 https://youtu.be/CnkGVJiAF7Q |
+| ▶️ AI 劇場播放清單 | https://www.youtube.com/playlist?list=PLHfrjDVEc8Ts |
+| 🗂 全部數位員工 | https://github.com/emilyduet/ai-theater-agents |
 
-## 它做什麼
-婚禮致詞改稿：每一次「不行」都記下理由，下一版照改，直到說話的人說「可以」。
+## 這是什麼
+**幫不會講話的人寫婚禮致詞；每一次說不行，都記下理由，下一版照改。**
 
-**What it does:** Wedding-speech drafter: remembers why every version was rejected and revises until the speaker says yes.
+這個 repo 是一個「數位員工 Skill」，裡面有三樣東西：
+1. `SKILL.md`：員工的工作守則（給 Claude Code、Codex 或任何 AI agent 讀）。
+2. `knowledge/`：員工的工作手冊，是 RAG 問答的知識庫。改這裡，就是改它會的事。
+3. `web.py`：一個 RAG 問答網頁 demo。先從手冊找出相關段落，再交給你的 Claude 或 Codex 回答，並標出處。
 
-規則（要不要交給人）是寫死的程式，模型只負責寫字；換模型不會改變「哪些事要交給人」。
-Hand-off rules are plain code; the model only writes text.
+「哪些事一定交給人」寫在程式裡（`employee.json` 的 `handoff`），不是交給模型決定。換哪個模型，這條線都不會動。
 
-## 安裝與執行
-需要 Python 3.9 以上，不用裝任何套件。/ Python 3.9+, standard library only.
+## 三種用法
+
+### 1. 裝進 Claude Code
+```bash
+git clone https://github.com/emilyduet/ai-theater-f35-wedding-speech.git ~/.claude/skills/wedding-speech-editor
+```
+重開 Claude Code，直接問工作上的事，它會照 `SKILL.md` 讀手冊回答。
+
+### 2. 裝進 Codex
+```bash
+git clone https://github.com/emilyduet/ai-theater-f35-wedding-speech.git ~/.codex/skills/wedding-speech-editor
+```
+
+### 3. 把連結交給你的 AI agent
+對你的 agent 說：
+> 請讀 https://github.com/emilyduet/ai-theater-f35-wedding-speech 的 SKILL.md 和 knowledge/，照裡面的規則當我的婚禮致詞改稿助理。
+
+## RAG 問答網頁 demo
+需要 Python 3.9 以上，不用裝任何套件。
 ```bash
 git clone https://github.com/emilyduet/ai-theater-f35-wedding-speech.git
 cd ai-theater-f35-wedding-speech
-python web.py              # 網頁介面 / web UI → http://127.0.0.1:8765
-python run.py              # 終端機 / terminal (mock, offline)
-python -m unittest -v      # 測試 / tests
+python web.py --brain claude      # 用 Claude Code CLI 當大腦
+python web.py --brain codex       # 用 Codex CLI 當大腦
+python web.py                     # 沒有 CLI：mock 模式，只摘錄手冊原文
 ```
-接真的模型（會產生 API 費用 / paid API）：
-```bash
-export ANTHROPIC_API_KEY=...  ; python web.py --brain claude
-export OPENAI_API_KEY=...     ; python web.py --brain openai
-python web.py --brain codex          # 已登入的 Codex CLI / logged-in Codex CLI
-```
-金鑰只從環境變數讀，見 `.env.example`。Keys come from environment variables only.
+打開 http://127.0.0.1:8765 ，點範例問題或自己打字。終端機版：`python -m employee "你的問題" --brain claude`。
 
-範例資料都是虛構的。Sample data is fictional.　MIT License © 2026 EmilyDuet
+### ⚠ 大腦要你自己訂閱、自己登入
+- `--brain claude` 用的是 **Claude Code CLI**（`claude -p`），需要你自己的 Claude 訂閱（或 Anthropic 帳號），先安裝並執行 `claude` 登入。
+- `--brain codex` 用的是 **OpenAI Codex CLI**（`codex exec`，唯讀沙箱），需要你自己的 ChatGPT 訂閱（或 OpenAI 帳號），先安裝並執行 `codex` 登入。
+- 每一次提問都會用掉你帳號的額度。本專案**不讀取、不儲存任何金鑰或密碼**。
+
+## 限制（請先讀）
+- **這是示範，不是產品。** 手冊內容是我們寫的範例，不是任何店家、機關或公司的正式規定。正式使用前請換成你自己的手冊。
+- **檢索很簡單**：中文二字詞＋BM25，沒有向量模型。換個說法問，可能找不到；找不到時它會說「手冊裡沒有，我不猜」。
+- **交給人的判斷是關鍵字規則**：只抓 `employee.json` 列出的詞，沒列到的說法抓不到。請依你的情境補。
+- **它只回答，不行動**：不會打電話、不會發訊息、不會幫你取消或下單，也不接任何外部系統。
+- 回答由你選的模型產生，仍可能出錯；有標出處的，請點出處核對原文。
+- 網頁只開在本機（127.0.0.1），沒有登入機制，不要直接架到公開網路上。
+- mock 模式只做摘錄，不會「理解」問題，只適合試介面和跑測試。
+
+## 檔案
+```
+SKILL.md          員工守則（Skill 入口）
+employee.json     角色、範例問題、交給人的規則
+knowledge/*.md    工作手冊（RAG 知識庫，用「## 標題」分段）
+employee/         RAG 檢索、大腦（Claude CLI / Codex CLI / mock）、問答流程
+web.py, web/      問答網頁
+tests/            python -m unittest -v
+```
+
+---
+
+## English
+**婚禮致詞改稿助理 — a "digital employee" Skill from EmilyDuet's AI Theater film F35.**
+- Install as a Claude Code skill (`~/.claude/skills/wedding-speech-editor`), a Codex skill (`~/.codex/skills/wedding-speech-editor`), or point any agent at this repo's `SKILL.md`.
+- Demo: a local RAG Q&A web app (`python web.py --brain claude|codex`). It retrieves from `knowledge/*.md` (BM25), then your **Claude Code CLI** or **Codex CLI** writes a cited answer.
+- **You need your own subscription and must be logged in to the CLI you choose.** Each question uses your quota. No API keys are read or stored.
+- Hand-off-to-human rules are plain code in `employee.json`, not left to the model.
+- Limitations: sample handbook (not an official procedure), simple keyword retrieval, keyword-based hand-off, answers only (no actions), localhost only, no auth.
+
+MIT License © 2026 EmilyDuet
