@@ -1,5 +1,9 @@
 # 婚禮致詞改稿助理｜數位員工 Skill（AI 劇場 F35）
 
+**婚禮致詞 AI：用你的口吻寫致詞，記住每次退稿的理由再改。**
+
+*AI wedding-speech writer: drafts in the speaker's own voice and remembers why every earlier version was rejected. (UI and sample data in Traditional Chinese.)*
+
 > **先有雞還是先有蛋？先有 demo，還是先有劇場？**
 > 我們先拍了 AI 劇場 F35《第四十七版》，再把片裡的 AI 員工，做成你自己的 AI 可以裝上的 Skill。
 
